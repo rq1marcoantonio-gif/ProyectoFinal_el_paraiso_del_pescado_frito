@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <header class="barra" th:fragment="barra">
+        <a th:href="@{/}" class="barra__marca">El Paraíso <span>del Pescado Frito</span></a>
+        <nav class="barra__enlaces">
+            <a th:href="@{/clientes}">Clientes</a>
+            <a th:href="@{/usuarios}">Usuarios</a>
+            <a th:href="@{/categorias}">Categorías</a>
+            <a th:href="@{/platos}">Platos</a>
+            <a th:href="@{/mesas}">Mesas</a>
+            <a th:href="@{/reservas}">Reservas</a>
+            <a th:href="@{/pedidos}">Pedidos delivery</a>
+            <a th:href="@{/detalles}">Detalle de pedidos</a>
+            <span class="barra__sesion" th:if="${usuarioNombre}" th:text="${usuarioNombre} + ' · ' + ${usuarioRol}"></span>
+            <a th:href="@{/logout}" class="barra__salir">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <header class="barra" th:fragment="barraCliente">
+        <a th:href="@{/cliente}" class="barra__marca">El Paraíso <span>del Pescado Frito</span></a>
+        <nav class="barra__enlaces">
+            <a th:href="@{/cliente}">Mi cuenta</a>
+            <a th:href="@{/menu.html}">Menú</a>
+            <a th:href="@{/reservas.html}">Reservas</a>
+            <a th:href="@{/delivery.html}">Mi pedido</a>
+            <span class="barra__sesion" th:if="${usuarioNombre}" th:text="${usuarioNombre}"></span>
+            <a th:href="@{/logout}" class="barra__salir">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <header class="barra" th:fragment="barraPublica">
+        <a th:href="@{/login}" class="barra__marca">El Paraíso <span>del Pescado Frito</span></a>
+        <nav class="barra__enlaces">
+            <a th:href="@{/login}">Ya tengo cuenta</a>
+        </nav>
+    </header>
+</body>
+</html>

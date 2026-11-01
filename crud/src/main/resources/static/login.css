@@ -1,0 +1,210 @@
+:root{
+  --navy: #0E3A53;
+  --navy-deep: #082436;
+  --gold: #E8A33D;
+  --coral: #C63D2F;
+  --sand: #FBF6EC;
+  --ink: #1F2A24;
+  --line: #E4D9C4;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+
+body{
+  font-family: 'Karla', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: grid;
+  /* minmax(0, ...) impide que el contenido ensanche las columnas mas que la pantalla */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  overflow-x: hidden;
+}
+
+img{ max-width: 100%; height: auto; }
+
+.ocean-side, .panel, .card{ min-width: 0; }
+.ocean-side__title, .ocean-side__text, .ocean-side__hours, .card__title, .card__sub, .card__foot, .msg{ overflow-wrap: anywhere; }
+
+.ocean-side{
+  position: relative;
+  background: radial-gradient(circle at 20% 20%, #145372 0%, var(--navy) 45%, var(--navy-deep) 100%);
+  color: #fff;
+  padding: 4rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ocean-side__glow{
+  position:absolute;
+  width: 620px; height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,163,61,.25), transparent 70%);
+  top: -220px; right: -220px;
+}
+
+.ocean-side__eyebrow{
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.ocean-side__title{
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  margin-bottom: 1.4rem;
+  text-shadow: 0 3px 0 rgba(0,0,0,.15);
+}
+
+.ocean-side__logo{
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: .6rem;
+  margin-bottom: 1.4rem;
+}
+
+.ocean-side__text{
+  max-width: 30rem;
+  line-height: 1.6;
+  color: #DCE9F0;
+  margin-bottom: 2.2rem;
+  position: relative;
+}
+
+.ocean-side__hours{
+  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.dot{
+  width:.55rem; height:.55rem; border-radius:50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232,163,61,.25);
+}
+
+.panel{
+  background: var(--sand);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 2.5rem;
+}
+
+.card{
+  width: 100%;
+  max-width: 24rem;
+}
+
+.card__kicker{
+  color: var(--coral);
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: none;
+  margin-bottom: .4rem;
+}
+
+.card__title{
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.9rem;
+  margin-bottom: .35rem;
+}
+
+.card__sub{
+  color: #6B6257;
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
+
+.field{
+  display:block;
+  margin-bottom: 1.15rem;
+}
+
+.field span{
+  display:block;
+  font-weight: 700;
+  font-size: .9rem;
+  margin-bottom: .4rem;
+}
+
+.field input{
+  width: 100%;
+  padding: .8rem .9rem;
+  border: 2px solid var(--line);
+  border-radius: .6rem;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color .15s ease;
+}
+
+.field input:focus{
+  outline: none;
+  border-color: var(--navy);
+}
+
+.row-between{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+  font-size: .88rem;
+}
+
+.check{ display:flex; align-items:center; gap:.4rem; color:#524A40; }
+
+.link{ color: var(--navy); font-weight: 700; text-decoration: none; }
+.link:hover{ text-decoration: underline; }
+.link--strong{ color: var(--coral); }
+
+.btn{
+  width: 100%;
+  padding: .95rem;
+  border: none;
+  border-radius: .6rem;
+  background: var(--coral);
+  color: #fff;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, background .15s ease;
+}
+
+.btn:hover{ background: #A9331F; transform: translateY(-1px); }
+
+.card__foot{
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: .92rem;
+  color: #6B6257;
+}
+
+@media (max-width: 1100px){
+  body{ grid-template-columns: minmax(0, 1fr); }
+  .ocean-side{ padding: 3rem 2rem; }
+  .ocean-side__text{ margin-bottom: 1.4rem; }
+}
+
+@media (max-width: 520px){
+  .ocean-side{ padding: 2.4rem 1.4rem; text-align:left; }
+  .ocean-side__title{ font-size: 2rem; }
+  .panel{ padding: 1.6rem; }
+}
+
+/* ---- Mensajes del login (validacion contra MySQL) ---- */
+.msg{ padding: .7rem .9rem; border-radius: .55rem; font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+.msg--error{ background: #FBE7E5; color: #C63D2F; }
+.msg--ok{ background: #E7F3E8; color: #2C7A3D; }

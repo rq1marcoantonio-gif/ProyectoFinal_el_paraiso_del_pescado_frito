@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar nuevo detalle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=3)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor contenedor--angosto">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla transaccional · detalle_pedidos</p>
+                <h1>Registrar nuevo detalle</h1>
+                <p class="encabezado__sub">Platos que lleva cada pedido (tabla del detalle del pedido)</p>
+            </div>
+        </div>
+
+        <form th:action="@{/detalles}" th:object="${detallesc}" method="post" class="formulario">
+            <div class="formulario__grid">
+                <label class="campo"><span>Pedido</span><select th:field="*{idpedido}" required><option value="">Selecciona un pedido</option><option th:each="op : ${pedidosMap}" th:value="${op.key}" th:text="${op.value}"></option></select></label>
+                <label class="campo"><span>Plato</span><select th:field="*{idplato}" required><option value="">Selecciona un plato</option><option th:each="op : ${platosMap}" th:value="${op.key}" th:text="${op.value}"></option></select></label>
+                <label class="campo"><span>Cantidad</span><input type="number" min="1" step="1" th:field="*{cantidad}" required></label>
+                <label class="campo"><span>Precio unitario (S/)</span><input type="number" min="0" step="0.01" th:field="*{precioUnitario}"><small class="ayuda">Déjalo vacío para usar el precio actual del plato.</small></label>
+            </div>
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--principal">Guardar</button>
+                <a th:href="@{/detalles}" class="btn btn--suave">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>
