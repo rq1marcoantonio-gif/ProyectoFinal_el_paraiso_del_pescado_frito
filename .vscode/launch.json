@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ProyectoFinalApplication<proyecto_final>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.marco.proyecto_final.ProyectoFinalApplication",
+            "projectName": "proyecto_final",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

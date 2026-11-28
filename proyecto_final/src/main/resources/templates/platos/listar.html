@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de platos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla operativa · platos</p>
+                <h1>Listado de platos</h1>
+                <p class="encabezado__sub">Platos que se muestran en el menú principal</p>
+            </div>
+            <a th:href="@{/platos/nuevo}" class="btn btn--principal">Registrar nuevo plato</a>
+        </div>
+
+        <p class="alerta alerta--ok" th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p class="alerta alerta--error" th:if="${error}" th:text="${error}"></p>
+
+        <div class="tabla-caja">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>N.°</th>
+                        <th>Categoría</th>
+                        <th>Nombre del plato</th>
+                        <th>Descripción</th>
+                        <th>Precio (S/)</th>
+                        <th>Ruta de la imagen</th>
+                        <th>Disponible</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="plato : ${platosL}">
+                        <td th:text="${plato.idplato}"></td>
+                        <td th:text="${categoriasMap.get(plato.idcategoria)}"></td>
+                        <td th:text="${plato.nombre}"></td>
+                        <td th:text="${plato.descripcion}"></td>
+                        <td th:text="'S/ ' + ${plato.precio}"></td>
+                        <td><img class="miniatura" th:src="@{|/${plato.imagen}|}" alt="" onerror="this.style.display='none'"> <span class="peque" th:text="${plato.imagen}"></span></td>
+                        <td th:text="${plato.disponible} ? 'Sí' : 'No'"></td>
+                        <td class="acciones">
+                            <a th:href="@{/platos/editar/{id}(id=${plato.idplato})}" class="enlace">Editar</a>
+                            <a th:href="@{/platos/eliminar/{id}(id=${plato.idplato})}" class="enlace enlace--peligro"
+                               onclick="return confirm('¿Deseas eliminar este registro?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(platosL)}">
+                        <td colspan="8" class="vacio">Todavía no hay registros. Usa el botón de arriba para agregar el primero.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar usuario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor contenedor--angosto">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla operativa · usuarios (solo administrador)</p>
+                <h1>Editar usuario</h1>
+                <p class="encabezado__sub">Elige el DNI de un cliente ya registrado y define su perfil de acceso</p>
+            </div>
+        </div>
+
+        <p class="alerta alerta--error" th:if="${error}" th:text="${error}"></p>
+
+        <form th:action="@{/usuarios/actualizar/{id}(id=${usuariosE.idusuario})}" th:object="${usuariosE}" method="post" class="formulario">
+            <div class="formulario__grid">
+                <label class="campo campo--ancho"><span>DNI</span>
+                    <select th:field="*{dni}" required>
+                        <option value="">Selecciona un DNI registrado</option>
+                        <option th:each="c : ${clientesDni}" th:value="${c.dni}" th:text="${c.dni}"
+                                th:attr="data-nombre=${c.nombres + ' ' + c.apellidos},data-direccion=${c.direccion},data-telefono=${c.telefono},data-edad=${c.edad}"></option>
+                    </select>
+                </label>
+                <label class="campo campo--ancho"><span>Nombre Completo</span><input type="text" th:field="*{nombreCompleto}" readonly placeholder="Se completa al elegir el DNI"></label>
+                <label class="campo campo--ancho"><span>Dirección</span><input type="text" th:field="*{direccion}" readonly placeholder="Se completa al elegir el DNI"></label>
+                <label class="campo"><span>Teléfono</span><input type="text" th:field="*{telefono}" readonly placeholder="Se completa al elegir el DNI"></label>
+                <label class="campo"><span>Edad</span><input type="text" th:field="*{edad}" readonly placeholder="Se completa al elegir el DNI"></label>
+                <label class="campo campo--ancho"><span>Estado</span>
+                    <select th:field="*{estado}" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </label>
+            </div>
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--principal">Actualizar</button>
+                <a th:href="@{/usuarios}" class="btn btn--suave">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // al elegir un DNI se copian los datos del cliente a los campos de abajo
+        (function () {
+            var lista = document.getElementById('dni');
+            var nombre = document.getElementById('nombreCompleto');
+            var direccion = document.getElementById('direccion');
+            var telefono = document.getElementById('telefono');
+            var edad = document.getElementById('edad');
+            function llenar() {
+                var op = lista.options[lista.selectedIndex];
+                nombre.value = (op && op.dataset.nombre) || '';
+                direccion.value = (op && op.dataset.direccion) || '';
+                telefono.value = (op && op.dataset.telefono) || '';
+                edad.value = (op && op.dataset.edad) || '';
+            }
+            lista.addEventListener('change', llenar);
+            llenar();
+        })();
+    </script>
+
+</body>
+</html>

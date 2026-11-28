@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La carta · El Paraíso del Pescado Frito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/cliente.css(v=4)}">
+</head>
+<body class="con-barra">
+    <div th:replace="~{fragments/sitio :: topbar('carta')}"></div>
+    <div th:replace="~{fragments/sitio :: avisos}"></div>
+
+    <header class="hero">
+        <div class="ancho">
+            <p class="hero__eyebrow">Directo de las redes al plato</p>
+            <h1>Comida marina, sabor de barrio</h1>
+            <p>Pescado frito en sus mil formas, más ceviches y sopas de la casa. Elige tus platos, agrégalos a tu pedido y te lo llevamos a domicilio.</p>
+        </div>
+    </header>
+
+    <main class="ancho principal">
+        <section class="categoria" th:each="g : ${grupos}">
+            <div class="categoria__cab">
+                <h2 th:text="${g.categoria.nombre}">Fritos de la casa</h2>
+                <span th:text="${g.categoria.descripcion}">c/arroz, yuca dorada y sarza criolla</span>
+            </div>
+            <div class="platos">
+                <article class="plato" th:id="'plato-' + ${p.idplato}" th:each="p : ${g.platos}">
+                    <div class="plato__foto" th:classappend="${#strings.containsIgnoreCase(p.nombre, 'chicha') or #strings.containsIgnoreCase(p.nombre, 'jarra')} ? 'plato__foto--entera' : ''"><img th:src="@{'/' + ${p.imagen}}" th:alt="${p.nombre}" loading="lazy" onerror="this.style.display='none'"></div>
+                    <div class="plato__cuerpo">
+                        <h3 th:text="${p.nombre}">Plato</h3>
+                        <p th:text="${p.descripcion}">Descripción</p>
+                        <div class="plato__precio">
+                            <span th:text="'S/ ' + ${#numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">S/ 28.00</span>
+                            <span class="plato__enCarrito" data-en-carrito th:hidden="${enCarrito.get(p.idplato) == null}" th:text="${enCarrito.get(p.idplato) != null} ? ${enCarrito.get(p.idplato)} + ' en tu pedido' : ''"></span>
+                        </div>
+                        <form th:action="@{/cliente/carrito/agregar}" th:attr="data-ajax=@{/cliente/carrito/agregar-rapido}" method="post" class="plato__form">
+                            <input type="hidden" name="idplato" th:value="${p.idplato}">
+                            <input type="number" name="cantidad" min="1" max="20" value="1" aria-label="Cantidad" required>
+                            <button type="submit" class="btn btn--primario">Agregar</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <p class="vacio" th:if="${#lists.isEmpty(grupos)}">Por ahora no hay platos disponibles. Vuelve en un ratito.</p>
+    </main>
+
+    <div class="barra-pedido" id="barraPedido" th:hidden="${carrito == null or carrito.cantidadPlatos == 0}">
+        <span class="barra-pedido__txt">&#128722; Tu pedido:
+            <b data-barra-cant th:text="${carrito != null ? carrito.cantidadPlatos + (carrito.cantidadPlatos == 1 ? ' plato' : ' platos') : ''}">0 platos</b>
+            ·
+            <b data-barra-total th:text="${carrito != null ? 'S/ ' + #numbers.formatDecimal(carrito.total, 1, 'COMMA', 2, 'POINT') : ''}">S/ 0.00</b></span>
+        <a class="btn btn--primario" th:href="@{/cliente/carrito}">Ver mi pedido &rarr;</a>
+    </div>
+
+    <div th:replace="~{fragments/sitio :: pie}"></div>
+    <script th:src="@{/js/latido.js}"></script>
+</body>
+</html>

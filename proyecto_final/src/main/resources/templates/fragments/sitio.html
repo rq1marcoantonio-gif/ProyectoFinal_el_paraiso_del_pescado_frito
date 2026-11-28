@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Barra de navegacion del AMBIENTE DEL CLIENTE (carta, reservas, mi pedido, mi cuenta) + boton Volver -->
+    <div th:fragment="topbar(activo)">
+        <header class="topbar">
+            <div class="topbar__in">
+                <a th:href="@{/cliente}" class="topbar__marca">El Paraíso <span>del Pescado Frito</span></a>
+                <button type="button" class="topbar__burger" data-menu aria-label="Abrir el menú" aria-expanded="false">&#9776;</button>
+                <nav class="topbar__nav" id="menuPrincipal">
+                    <a th:href="@{/cliente/carta}" th:classappend="${activo == 'carta'} ? 'on' : ''">Menú</a>
+                    <a th:href="@{/cliente/reservas}" th:classappend="${activo == 'reservas'} ? 'on' : ''">Reservas</a>
+                    <a th:href="@{/cliente/pedidos}" th:classappend="${activo == 'pedidos'} ? 'on' : ''">Mi pedido</a>
+                    <a th:href="@{/cliente}" th:classappend="${activo == 'cuenta'} ? 'on' : ''">Mi cuenta</a>
+                    <a th:href="@{/cliente/carrito}" id="topCarrito" class="topbar__carrito" th:hidden="${carrito == null or carrito.cantidadPlatos == 0}">&#128722; <b data-cart-cant th:text="${carrito != null} ? ${carrito.cantidadPlatos} : 0">0</b></a>
+                    <span class="topbar__user" th:if="${usuarioNombre}" th:text="${usuarioNombre}">Cliente</span>
+                    <a th:href="@{/logout}" class="topbar__salir">Cerrar sesión</a>
+                </nav>
+            </div>
+        </header>
+        <div class="volverbar">
+            <div class="volverbar__in">
+                <button type="button" class="volver" data-volver th:attr="data-fallback=${volverA ?: '/cliente'}">&larr; Volver</button>
+            </div>
+        </div>
+        <script th:src="@{/js/sitio.js(v=4)}"></script>
+    </div>
+
+    <!-- Avisos (mensaje de exito o de error que deja el servidor despues de una accion) -->
+    <div th:fragment="avisos">
+        <div class="toast toast--ok" role="status" th:if="${mensaje}"><span th:text="${mensaje}">Listo</span><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+        <div class="toast toast--error" role="alert" th:if="${error}"><span th:text="${error}">Error</span><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+    </div>
+
+    <footer class="pie" th:fragment="pie">
+        <div class="ancho">
+            <p>El Paraíso del Pescado Frito · Atención todos los días de 6:00 pm a 11:30 pm</p>
+            <p>Bebidas frías y calientes · Reservas al 997 912 254</p>
+        </div>
+    </footer>
+
+</body>
+</html>

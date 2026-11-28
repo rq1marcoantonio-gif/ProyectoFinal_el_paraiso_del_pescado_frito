@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha del pedido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Pedido delivery</p>
+                <h1>Pedido #<span th:text="${pedido.numero}"></span></h1>
+                <p class="encabezado__sub">
+                    Estado:
+                    <span class="etiqueta" th:classappend="'etiqueta--' + ${#strings.replace(#strings.toLowerCase(pedido.estado), ' ', '')}" th:text="${pedido.estado}"></span>
+                </p>
+            </div>
+            <a th:href="@{/pedidos}" class="btn btn--suave">Ver todos los pedidos</a>
+        </div>
+
+        <p class="alerta alerta--ok" th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p class="alerta alerta--error" th:if="${error}" th:text="${error}"></p>
+
+        <div class="dos-col-admin">
+            <section class="caja">
+                <h2>Platos pedidos</h2>
+                <div class="tabla-caja">
+                    <table class="tabla">
+                        <thead><tr><th>Plato</th><th>Cant.</th><th>Precio unit.</th><th>Subtotal</th></tr></thead>
+                        <tbody>
+                            <tr th:each="l : ${lineas}">
+                                <td th:text="${l.plato}"></td>
+                                <td th:text="${l.cantidad}"></td>
+                                <td th:text="'S/ ' + ${#numbers.formatDecimal(l.precio,1,'COMMA',2,'POINT')}"></td>
+                                <td th:text="'S/ ' + ${#numbers.formatDecimal(l.subtotal,1,'COMMA',2,'POINT')}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(lineas)}">
+                                <td colspan="4" class="vacio">Este pedido todavía no tiene platos. Agrega los platos con el botón de la derecha.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="pie-tabla">Total a pagar: S/ <span th:text="${#numbers.formatDecimal(pedido.total,1,'COMMA',2,'POINT')}"></span></p>
+            </section>
+
+            <aside>
+                <section class="caja">
+                    <h2>Datos del cliente y entrega</h2>
+                    <ul class="ficha-lista">
+                        <li><span>Cliente</span><b th:text="${cliente != null} ? ${cliente.nombres + ' ' + cliente.apellidos} : '—'"></b></li>
+                        <li><span>DNI</span><b th:text="${cliente != null} ? ${cliente.dni} : '—'"></b></li>
+                        <li><span>Teléfono</span><b th:text="${pedido.telefono}"></b></li>
+                        <li><span>Dirección</span><b th:text="${pedido.direccionEntrega}"></b></li>
+                        <li th:if="${pedido.ubicacion != null}"><span>Punto en el mapa</span><b><a th:href="@{https://www.google.com/maps/search/(api=1,query=${pedido.ubicacion})}" target="_blank" rel="noopener">Ver punto exacto</a></b></li>
+                        <li><span>Pago</span><b th:text="${pedido.metodoPago}"></b></li>
+                        <li><span>Pedido hecho</span><b th:text="${#temporals.format(pedido.fechaPedido, 'dd/MM/yyyy HH:mm')}"></b></li>
+                        <li th:if="${pedido.fechaEntrega != null}"><span>Entregado</span><b th:text="${#temporals.format(pedido.fechaEntrega, 'dd/MM/yyyy HH:mm')}"></b></li>
+                    </ul>
+
+                    <div class="botones-col">
+                        <a th:unless="${cerrado}" th:href="@{/detalles/nuevo(idpedido=${pedido.idpedido})}" class="btn btn--azul">+ Agregar platos</a>
+
+                        <form th:unless="${cerrado}" th:action="@{/pedidos/estado/{id}(id=${pedido.idpedido})}" method="post">
+                            <input type="hidden" name="estado" value="Preparando">
+                            <button type="submit" class="btn btn--suave">Marcar Preparando</button>
+                        </form>
+                        <form th:unless="${cerrado}" th:action="@{/pedidos/estado/{id}(id=${pedido.idpedido})}" method="post">
+                            <input type="hidden" name="estado" value="En camino">
+                            <button type="submit" class="btn btn--suave">Marcar En camino</button>
+                        </form>
+
+                        <form th:unless="${cerrado}" th:action="@{/pedidos/entregar/{id}(id=${pedido.idpedido})}" method="post">
+                            <button type="submit" class="btn btn--verde">Generar boleta y marcar ENTREGADO</button>
+                        </form>
+
+                        <a th:if="${entregado}" th:href="@{/boleta/{id}(id=${pedido.idpedido})}" class="btn btn--verde">Ver boleta / PDF</a>
+
+                        <form th:unless="${cerrado}" th:action="@{/pedidos/cancelar/{id}(id=${pedido.idpedido})}" method="post"
+                              onsubmit="return confirm('¿Seguro que quieres cancelar este pedido?')">
+                            <button type="submit" class="btn btn--peligro">Cancelar pedido</button>
+                        </form>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de reservas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla transaccional · reservas</p>
+                <h1>Listado de reservas</h1>
+                <p class="encabezado__sub">Reservas de mesa para cumpleaños y fechas especiales</p>
+            </div>
+            <a th:href="@{/reservas/nuevo}" class="btn btn--principal">Registrar nuevo reserva</a>
+        </div>
+
+        <p class="alerta alerta--ok" th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p class="alerta alerta--error" th:if="${error}" th:text="${error}"></p>
+
+        <div class="tabla-caja">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>N.°</th>
+                        <th>Cliente</th>
+                        <th>Mesa</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>N.° de comensales</th>
+                        <th>Motivo</th>
+                        <th>Nombre y teléfono de contacto</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="reserva : ${reservasL}">
+                        <td th:text="${reserva.idreserva}"></td>
+                        <td th:text="${clientesMap.get(reserva.idcliente)}"></td>
+                        <td th:text="${mesasMap.get(reserva.idmesa)}"></td>
+                        <td th:text="${reserva.fecha}"></td>
+                        <td th:text="${reserva.hora}"></td>
+                        <td th:text="${reserva.comensales}"></td>
+                        <td th:text="${reserva.motivo}"></td>
+                        <td th:text="${reserva.contacto}"></td>
+                        <td th:text="${reserva.estado}"></td>
+                        <td class="acciones">
+                            <a th:if="${reserva.estado == 'Pendiente'}" th:href="@{/reservas/confirmar/{id}(id=${reserva.idreserva})}" class="enlace">Confirmar</a>
+                            <a th:href="@{/reservas/editar/{id}(id=${reserva.idreserva})}" class="enlace">Editar</a>
+                            <a th:href="@{/reservas/eliminar/{id}(id=${reserva.idreserva})}" class="enlace enlace--peligro"
+                               onclick="return confirm('¿Deseas eliminar este registro?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(reservasL)}">
+                        <td colspan="10" class="vacio">Todavía no hay registros. Usa el botón de arriba para agregar el primero.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

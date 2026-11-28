@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta · El Paraíso del Pescado Frito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/cliente.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/sitio :: topbar('cuenta')}"></div>
+    <div th:replace="~{fragments/sitio :: avisos}"></div>
+
+    <header class="hero">
+        <div class="ancho">
+            <p class="hero__eyebrow">Ambiente del cliente</p>
+            <h1 th:text="'¡Hola, ' + ${cliente.nombres} + '!'">¡Hola!</h1>
+            <p>Desde aquí puedes ver la carta, hacer pedidos a domicilio, reservar una mesa y revisar todo lo que has hecho en tu cuenta.</p>
+        </div>
+    </header>
+
+    <main class="ancho principal">
+
+        <div class="banner-pedido" th:if="${pedidoEnCurso != null}">
+            <span>Tu pedido <b th:text="'#' + ${pedidoEnCurso.numero}">#00124</b> está: <b th:text="${pedidoEnCurso.estado}">En camino</b></span>
+            <a class="btn btn--primario btn--chico" th:href="@{/cliente/pedidos/{id}(id=${pedidoEnCurso.idpedido})}">Ver seguimiento</a>
+        </div>
+
+        <h2 class="titulo-seccion">Accesos rápidos</h2>
+        <div class="accesos">
+            <a class="acceso" th:href="@{/cliente/carta}"><h3>Ver la carta</h3><p>Platos, ceviches y sopas de la casa. Arma tu pedido a domicilio.</p></a>
+            <a class="acceso" th:href="@{/cliente/reservas}"><h3>Reservar mesa</h3><p>Para cumpleaños y fechas especiales.</p></a>
+            <a class="acceso" th:href="@{/cliente/pedidos}"><h3>Mi pedido</h3><p>Seguimiento de tus pedidos y tus boletas.</p></a>
+        </div>
+
+        <h2 class="titulo-seccion">Mi actividad</h2>
+        <div class="stats">
+            <div class="stat"><b th:text="${totalPedidos}">0</b><span>Pedidos realizados</span></div>
+            <div class="stat"><b th:text="${pedidosEntregados}">0</b><span>Pedidos entregados</span></div>
+            <div class="stat"><b th:text="${reservasProximas}">0</b><span>Reservas próximas</span></div>
+        </div>
+
+        <h2 class="titulo-seccion">Mis pedidos</h2>
+        <section class="tarjeta">
+            <div class="tabla-scroll">
+                <table class="tabla tabla-resp">
+                    <thead><tr><th>N.° pedido</th><th>Fecha</th><th>Estado</th><th>Pago</th><th class="der">Total</th><th></th></tr></thead>
+                    <tbody>
+                        <tr th:each="p : ${pedidosL}">
+                            <td data-label="N.° pedido" th:text="${p.numero}">00124</td>
+                            <td data-label="Fecha" th:text="${#temporals.format(p.fechaPedido, 'dd/MM/yyyy HH:mm')}">04/10/2026 20:15</td>
+                            <td data-label="Estado"><span class="badge" th:classappend="'badge--' + ${#strings.replace(#strings.toLowerCase(p.estado), ' ', '')}" th:text="${p.estado}">Recibido</span></td>
+                            <td data-label="Pago" th:text="${p.metodoPago}">Efectivo</td>
+                            <td data-label="Total" class="der" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'COMMA', 2, 'POINT')}">S/ 116.00</td>
+                            <td class="acciones">
+                                <a class="btn btn--azul btn--chico" th:href="@{/cliente/pedidos/{id}(id=${p.idpedido})}">Ver</a>
+                                <a class="btn btn--claro btn--chico" th:if="${p.estado == 'Entregado'}" th:href="@{/boleta/{id}(id=${p.idpedido})}">Boleta</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(pedidosL)}"><td colspan="6" class="vacio-fila vacio">Aún no tienes pedidos. Entra a la carta y haz el primero.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <h2 class="titulo-seccion">Mis reservas</h2>
+        <section class="tarjeta">
+            <div class="tabla-scroll">
+                <table class="tabla tabla-resp">
+                    <thead><tr><th>Fecha</th><th>Hora</th><th>Mesa</th><th>Comensales</th><th>Motivo</th><th>Estado</th></tr></thead>
+                    <tbody>
+                        <tr th:each="r : ${reservasL}">
+                            <td data-label="Fecha" th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy')}">12/09/2026</td>
+                            <td data-label="Hora" th:text="${#temporals.format(r.hora, 'HH:mm')}">20:00</td>
+                            <td data-label="Mesa" th:text="${numeroMesa.get(r.idmesa)}">1</td>
+                            <td data-label="Comensales" th:text="${r.comensales}">4</td>
+                            <td data-label="Motivo" th:text="${r.motivo}">Cumpleaños</td>
+                            <td data-label="Estado"><span class="badge" th:classappend="'badge--' + ${#strings.toLowerCase(r.estado)}" th:text="${r.estado}">Confirmada</span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(reservasL)}"><td colspan="6" class="vacio-fila vacio">Aún no tienes reservas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top:1rem;"><a class="btn btn--claro btn--chico" th:href="@{/cliente/reservas}">Reservar o cancelar una mesa</a></p>
+        </section>
+
+        <h2 class="titulo-seccion">Mis datos</h2>
+        <section class="tarjeta ficha">
+            <dl>
+                <div><dt>Nombre</dt><dd th:text="${cliente.nombres} + ' ' + ${cliente.apellidos}">María Torres</dd></div>
+                <div><dt>DNI</dt><dd th:text="${cliente.dni}">45872136</dd></div>
+                <div><dt>Edad</dt><dd th:text="${cliente.edad} + ' años'">28 años</dd></div>
+                <div><dt>Teléfono</dt><dd th:text="${cliente.telefono}">987654321</dd></div>
+                <div><dt>Correo electrónico</dt><dd th:text="${cliente.correo}">correo@ejemplo.com</dd></div>
+                <div><dt>Dirección de entrega</dt><dd th:text="${cliente.direccion}">Jr. Las Gaviotas 245</dd></div>
+                <div><dt>Zona</dt><dd th:text="${zonaNombre}">Tahuantinsuyo - Zona 1</dd></div>
+                <div><dt>Modo de pago</dt><dd th:text="${modoNombre}">Efectivo</dd></div>
+            </dl>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/sitio :: pie}"></div>
+    <script th:src="@{/js/latido.js}"></script>
+</body>
+</html>

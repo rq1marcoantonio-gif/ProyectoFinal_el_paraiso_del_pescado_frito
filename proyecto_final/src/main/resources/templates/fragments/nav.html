@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Barra del ADMINISTRADOR + boton Volver (navegacion con retorno) -->
+    <div th:fragment="barra">
+        <header class="barra">
+            <a th:href="@{/}" class="barra__marca">El Paraíso <span>del Pescado Frito</span></a>
+            <nav class="barra__enlaces">
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/usuarios}">Usuarios</a>
+                <a th:href="@{/categorias}">Categorías</a>
+                <a th:href="@{/platos}">Platos</a>
+                <a th:href="@{/mesas}">Mesas</a>
+                <a th:href="@{/reservas}">Reservas</a>
+                <a th:href="@{/pedidos}">Pedidos delivery</a>
+                <a th:href="@{/detalles}">Detalle de pedidos</a>
+                <span class="barra__sesion" th:if="${usuarioNombre}" th:text="${usuarioNombre} + ' · ' + ${usuarioRol}"></span>
+                <a th:href="@{/logout}" class="barra__salir">Cerrar sesión</a>
+            </nav>
+        </header>
+        <div class="volverbar">
+            <div class="volverbar__in">
+                <button type="button" class="volver" data-volver data-fallback="/">&larr; Volver</button>
+            </div>
+        </div>
+        <script th:src="@{/js/sitio.js(v=4)}"></script>
+    </div>
+
+    <!-- Barra de las pantallas publicas (registro) -->
+    <div th:fragment="barraPublica">
+        <header class="barra">
+            <a th:href="@{/login}" class="barra__marca">El Paraíso <span>del Pescado Frito</span></a>
+            <nav class="barra__enlaces">
+                <a th:href="@{/login}">Ya tengo cuenta</a>
+            </nav>
+        </header>
+        <div class="volverbar">
+            <div class="volverbar__in">
+                <button type="button" class="volver" data-volver data-fallback="/login">&larr; Volver</button>
+            </div>
+        </div>
+        <script th:src="@{/js/sitio.js(v=4)}"></script>
+    </div>
+</body>
+</html>

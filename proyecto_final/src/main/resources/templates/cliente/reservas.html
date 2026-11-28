@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas · El Paraíso del Pescado Frito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/cliente.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/sitio :: topbar('reservas')}"></div>
+    <div th:replace="~{fragments/sitio :: avisos}"></div>
+
+    <header class="hero">
+        <div class="ancho">
+            <p class="hero__eyebrow">Para esa fecha especial</p>
+            <h1>Reserva tu mesa</h1>
+            <p>Cumpleaños, aniversarios o simplemente una cena en familia: cuéntanos cuándo vienes y te guardamos la mesa. Atendemos de 6:00 pm a 11:30 pm.</p>
+        </div>
+    </header>
+
+    <main class="ancho principal">
+        <div class="dos-col">
+
+            <form class="tarjeta" th:action="@{/cliente/reservas}" method="post">
+                <h2 class="tarjeta__titulo">Nueva reserva</h2>
+
+                <label class="campo">
+                    <span>Fecha</span>
+                    <input type="date" id="fecha" name="fecha" required th:min="${hoy}" th:value="${formFecha}" th:attr="data-url=@{/cliente/reservas/disponibilidad}">
+                </label>
+
+                <div class="fila-2">
+                    <label class="campo">
+                        <span>Hora</span>
+                        <input type="time" id="hora" name="hora" min="18:00" max="22:30" required th:value="${formHora}">
+                        <small class="ayuda">Entre las 6:00 pm y las 10:30 pm</small>
+                    </label>
+                    <label class="campo">
+                        <span>N.° de comensales</span>
+                        <input type="number" id="comensales" name="comensales" min="1" th:max="${capacidadMaxima}" required th:value="${formComensales}">
+                        <small class="ayuda" th:text="'Mesa más grande: ' + ${capacidadMaxima} + ' personas'">Mesa más grande: 8 personas</small>
+                    </label>
+                </div>
+
+                <label class="campo">
+                    <span>Motivo</span>
+                    <select name="motivo" required>
+                        <option th:each="m : ${motivos}" th:value="${m}" th:text="${m}" th:selected="${m == formMotivo}"></option>
+                    </select>
+                </label>
+
+                <label class="campo">
+                    <span>Nombre y teléfono de contacto</span>
+                    <input type="text" name="contacto" maxlength="150" required th:value="${formContacto}">
+                </label>
+
+                <button type="submit" class="btn btn--primario btn--ancho">Reservar mesa</button>
+                <p class="ayuda" style="margin-top:.7rem;">Te asignamos automáticamente una mesa libre que alcance para tu grupo. Tu reserva queda pendiente hasta que el restaurante la confirme.</p>
+            </form>
+
+            <div class="apilado">
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo" id="tituloDisponibilidad">Disponibilidad de hoy</h2>
+                    <ul class="mesas" id="listaMesas">
+                        <li th:each="d : ${disponibilidad}">
+                            <span th:text="'Mesa ' + ${d.numero}">Mesa 1</span>
+                            <em th:text="${d.capacidad} + ' personas'">4 personas</em>
+                            <b th:class="${d.libre} ? 'libre' : 'ocupada'" th:text="${d.libre} ? 'Libre' : ${d.detalle}">Libre</b>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <h2 class="titulo-seccion">Mis reservas</h2>
+        <section class="tarjeta">
+            <div class="tabla-scroll">
+                <table class="tabla tabla-resp">
+                    <thead>
+                        <tr><th>Fecha</th><th>Hora</th><th>Mesa</th><th>Comensales</th><th>Motivo</th><th>Estado</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${reservasL}">
+                            <td data-label="Fecha" th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy')}">12/09/2026</td>
+                            <td data-label="Hora" th:text="${#temporals.format(r.hora, 'HH:mm')}">20:00</td>
+                            <td data-label="Mesa" th:text="${numeroMesa.get(r.idmesa)}">1</td>
+                            <td data-label="Comensales" th:text="${r.comensales}">4</td>
+                            <td data-label="Motivo" th:text="${r.motivo}">Cumpleaños</td>
+                            <td data-label="Estado"><span class="badge" th:classappend="'badge--' + ${#strings.toLowerCase(r.estado)}" th:text="${r.estado}">Pendiente</span></td>
+                            <td class="acciones">
+                                <form th:if="${r.estado != 'Cancelada'}" th:action="@{/cliente/reservas/{id}/cancelar(id=${r.idreserva})}" method="post" onsubmit="return confirm('¿Seguro que quieres cancelar esta reserva?')">
+                                    <button type="submit" class="btn btn--peligro btn--chico">Cancelar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(reservasL)}"><td colspan="7" class="vacio-fila vacio">Aún no tienes reservas. Usa el formulario de arriba para hacer la primera.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/sitio :: pie}"></div>
+    <script th:src="@{/js/reservas.js(v=4)}"></script>
+    <script th:src="@{/js/latido.js}"></script>
+</body>
+</html>

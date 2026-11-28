@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar cliente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor contenedor--angosto">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla operativa · clientes</p>
+                <h1>Editar cliente</h1>
+                <p class="encabezado__sub">Datos del cliente y su acceso al sistema</p>
+            </div>
+        </div>
+
+        <p class="alerta alerta--error" th:if="${error}" th:text="${error}"></p>
+
+        <form th:action="@{/clientes/actualizar/{id}(id=${clientesE.idcliente})}" th:object="${clientesE}" method="post" class="formulario">
+            <div class="formulario__grid">
+                <label class="campo"><span>Nombres</span><input type="text" th:field="*{nombres}" placeholder="Ej. María" maxlength="100" required></label>
+                <label class="campo"><span>Apellidos</span><input type="text" th:field="*{apellidos}" placeholder="Ej. Torres" maxlength="120" required></label>
+                <label class="campo"><span>Teléfono</span><input type="tel" th:field="*{telefono}" placeholder="999 999 999" maxlength="20" required></label>
+                <label class="campo"><span>Correo electrónico</span><input type="email" th:field="*{correo}" placeholder="tucorreo@ejemplo.com" maxlength="120" required></label>
+                <label class="campo campo--ancho"><span>Dirección de entrega</span><input type="text" th:field="*{direccion}" placeholder="Calle, número, referencia" maxlength="200" required></label>
+                <label class="campo"><span>DNI</span><input type="text" th:field="*{dni}" placeholder="8 números" maxlength="8" inputmode="numeric" pattern="[0-9]{8}" title="El DNI tiene 8 números" required></label>
+                <label class="campo"><span>Edad</span><input type="number" th:field="*{edad}" placeholder="Ej. 25" min="0" max="120" inputmode="numeric" required><small class="ayuda ayuda--error" id="msgEdad" th:hidden="${errorEdad == null}">Lo siento, la edad mínima permitida es 18 años</small></label>
+                <label class="campo"><span>Contraseña</span><input type="password" name="contrasena" minlength="10" maxlength="100" autocomplete="new-password"><small class="ayuda">Mínimo 10 caracteres. Déjala en blanco para conservar la actual.</small></label>
+                <label class="campo"><span>Zona del cliente</span>
+                    <select th:field="*{idzona}" required>
+                        <option value="">Selecciona una zona</option>
+                        <option th:each="op : ${zonasMap}" th:value="${op.key}" th:text="${op.value}"></option>
+                    </select>
+                </label>
+                <label class="campo campo--ancho"><span>Modo de Pago</span>
+                    <select th:field="*{idmodo}" required>
+                        <option value="">Selecciona un modo de pago</option>
+                        <option th:each="op : ${modosMap}" th:value="${op.key}" th:text="${op.value}"></option>
+                    </select>
+                </label>
+                <label class="campo"><span>Estado de la cuenta</span>
+                    <select th:field="*{estado}"><option value="Activo">Activo</option><option value="Baja">Baja</option></select>
+                </label>
+                <label class="check campo--ancho"><input type="checkbox" th:field="*{aceptaTerminos}"> Acepta los términos y condiciones del restaurante</label>
+            </div>
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--principal">Actualizar</button>
+                <a th:href="@{/clientes}" class="btn btn--suave">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // si la edad es menor de 18 se muestra el aviso y no deja enviar el formulario
+        (function () {
+            var edad = document.getElementById('edad');
+            var aviso = document.getElementById('msgEdad');
+            if (!edad || !aviso) { return; }
+            function revisar() {
+                var v = parseInt(edad.value, 10);
+                aviso.hidden = !(edad.value !== '' && v < 18);
+            }
+            edad.addEventListener('input', revisar);
+            edad.form.addEventListener('submit', function (ev) {
+                var v = parseInt(edad.value, 10);
+                if (v < 18) { ev.preventDefault(); aviso.hidden = false; edad.focus(); }
+            });
+            revisar();
+        })();
+    </script>
+
+</body>
+</html>

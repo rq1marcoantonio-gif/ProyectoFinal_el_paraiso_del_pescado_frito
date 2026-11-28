@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar plato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor contenedor--angosto">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla operativa · platos</p>
+                <h1>Editar plato</h1>
+                <p class="encabezado__sub">Platos que se muestran en el menú principal</p>
+            </div>
+        </div>
+
+        <form th:action="@{/platos/actualizar/{id}(id=${platosE.idplato})}" th:object="${platosE}" method="post" class="formulario">
+            <div class="formulario__grid">
+                <label class="campo"><span>Categoría</span><select th:field="*{idcategoria}" required><option value="">Selecciona una categoría</option><option th:each="op : ${categoriasMap}" th:value="${op.key}" th:text="${op.value}"></option></select></label>
+                <label class="campo"><span>Nombre del plato</span><input type="text" th:field="*{nombre}" placeholder="Ej. Chita frita" maxlength="80" required></label>
+                <label class="campo campo--ancho"><span>Descripción</span><input type="text" th:field="*{descripcion}" placeholder="Ej. Filete entero, crocante por fuera y jugoso por dentro." maxlength="200" required></label>
+                <label class="campo"><span>Precio (S/)</span><input type="number" min="0" step="0.01" th:field="*{precio}" required></label>
+                <label class="campo"><span>Ruta de la imagen</span><input type="text" th:field="*{imagen}" placeholder="img/chita_frita.webp" maxlength="150" required></label>
+                <label class="check campo--ancho"><input type="checkbox" th:field="*{disponible}"> Disponible en la carta</label>
+            </div>
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--principal">Actualizar</button>
+                <a th:href="@{/platos}" class="btn btn--suave">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>

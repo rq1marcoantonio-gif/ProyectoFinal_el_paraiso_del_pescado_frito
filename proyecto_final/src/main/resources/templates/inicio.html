@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio · El Paraíso del Pescado Frito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <header class="portada">
+        <div class="portada__texto">
+            <p class="portada__sup">Ambiente del administrador</p>
+            <h1>El Paraíso del Pescado Frito</h1>
+            <p>Desde aquí se administran todas las tablas que alimentan la web del restaurante: la carta, los clientes, las reservas y los pedidos a delivery.</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h2 class="seccion">Tablas operativas</h2>
+        <p class="seccion__sub">Datos base del negocio que se registran una vez y se reutilizan.</p>
+        <div class="modulos">
+            <a class="modulo" th:href="@{/clientes}">
+                <h3>Clientes</h3>
+                <p>Registro de clientes: DNI, zona, modo de pago, editar y dar de baja</p>
+                <span class="modulo__tabla">clientes</span>
+            </a>
+            <a class="modulo" th:href="@{/usuarios}">
+                <h3>Usuarios</h3>
+                <p>Perfil de acceso de cada cliente: Cliente o Administrador</p>
+                <span class="modulo__tabla">usuarios</span>
+            </a>
+            <a class="modulo" th:href="@{/categorias}">
+                <h3>Categorías</h3>
+                <p>Secciones de la carta (Fritos de la casa, Otros...)</p>
+                <span class="modulo__tabla">categorias</span>
+            </a>
+            <a class="modulo" th:href="@{/platos}">
+                <h3>Platos</h3>
+                <p>Platos que se muestran en el menú principal</p>
+                <span class="modulo__tabla">platos</span>
+            </a>
+            <a class="modulo" th:href="@{/mesas}">
+                <h3>Mesas</h3>
+                <p>Mesas del local para la pantalla de reservas</p>
+                <span class="modulo__tabla">mesas</span>
+            </a>
+        </div>
+
+        <h2 class="seccion">Tablas transaccionales</h2>
+        <p class="seccion__sub">Movimientos del día a día: reservas, pedidos y el detalle de cada pedido.</p>
+        <div class="modulos">
+            <a class="modulo" th:href="@{/reservas}">
+                <h3>Reservas</h3>
+                <p>Reservas de mesa para cumpleaños y fechas especiales</p>
+                <span class="modulo__tabla">reservas</span>
+            </a>
+            <a class="modulo" th:href="@{/pedidos}">
+                <h3>Pedidos delivery</h3>
+                <p>Pedidos a domicilio y su estado (pantalla de delivery)</p>
+                <span class="modulo__tabla">pedidos</span>
+            </a>
+            <a class="modulo" th:href="@{/detalles}">
+                <h3>Detalle de pedidos</h3>
+                <p>Platos que lleva cada pedido (tabla del detalle del pedido)</p>
+                <span class="modulo__tabla">detalle_pedidos</span>
+            </a>
+        </div>
+
+        <h2 class="seccion">Pantallas del sitio web</h2>
+        <p class="seccion__sub">Las 5 pantallas del frontend, tal como las verá el cliente.</p>
+        <div class="modulos">
+            <a class="modulo modulo--sitio" th:href="@{/login}"><h3>Login</h3><p>Ingreso validado con MySQL (DNI o correo y contraseña).</p></a>
+            <a class="modulo modulo--sitio" th:href="@{/clientes/nuevo}"><h3>Registro</h3><p>Alta de clientes nuevos (solo con sesión iniciada).</p></a>
+            <a class="modulo modulo--sitio" th:href="@{/cliente/carta}"><h3>Menú</h3><p>Carta con los platos y sus fotos.</p></a>
+            <a class="modulo modulo--sitio" th:href="@{/cliente/reservas}"><h3>Reservas</h3><p>Reserva de mesas para fechas especiales.</p></a>
+            <a class="modulo modulo--sitio" th:href="@{/cliente/pedidos}"><h3>Delivery</h3><p>Seguimiento del pedido a domicilio.</p></a>
+        </div>
+    </main>
+
+</body>
+</html>

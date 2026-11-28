@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar nuevo pedido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/crud.css(v=4)}">
+</head>
+<body>
+    <div th:replace="~{fragments/nav :: barra}"></div>
+
+    <main class="contenedor contenedor--angosto">
+        <div class="encabezado">
+            <div>
+                <p class="encabezado__tipo">Tabla transaccional · pedidos</p>
+                <h1>Registrar nuevo pedido</h1>
+                <p class="encabezado__sub">Pedidos a domicilio y su estado (pantalla de delivery)</p>
+            </div>
+        </div>
+
+        <form th:action="@{/pedidos}" th:object="${pedidosc}" method="post" class="formulario">
+            <div class="formulario__grid">
+                <label class="campo"><span>Cliente</span><select th:field="*{idcliente}" required><option value="">Selecciona un cliente</option><option th:each="op : ${clientesMap}" th:value="${op.key}" th:text="${op.value}"></option></select></label>
+                <label class="campo"><span>Fecha y hora del pedido</span><input type="datetime-local" th:field="*{fechaPedido}" required></label>
+                <label class="campo"><span>Estado del pedido</span><select th:field="*{estado}" required><option value="">Selecciona una opción</option><option value="Recibido">Recibido</option><option value="Preparando">Preparando</option><option value="En camino">En camino</option><option value="Entregado">Entregado</option><option value="Cancelado">Cancelado</option></select></label>
+                <label class="campo campo--ancho"><span>Dirección de entrega</span><input type="text" th:field="*{direccionEntrega}" placeholder="Jr. Las Gaviotas 245" maxlength="200" required></label>
+                <label class="campo"><span>Teléfono</span><input type="tel" th:field="*{telefono}" placeholder="999 999 999" maxlength="20" required></label>
+                <label class="campo"><span>Forma de pago</span><select th:field="*{metodoPago}" required><option value="">Selecciona una opción</option><option value="Efectivo contra entrega">Efectivo contra entrega</option><option value="Yape">Yape</option><option value="Plin">Plin</option><option value="Tarjeta">Tarjeta</option></select></label>
+                <label class="campo"><span>Tiempo estimado</span><input type="text" th:field="*{tiempoEstimado}" placeholder="35-45 min" maxlength="30" required></label>
+                <label class="campo"><span>Total (S/)</span><input type="number" min="0" step="0.01" th:field="*{total}" readonly required><small class="ayuda">Se calcula solo con el detalle del pedido.</small></label>
+            </div>
+            <div class="formulario__botones">
+                <button type="submit" class="btn btn--principal">Guardar</button>
+                <a th:href="@{/pedidos}" class="btn btn--suave">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>
